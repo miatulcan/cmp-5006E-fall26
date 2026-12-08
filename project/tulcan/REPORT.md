@@ -450,6 +450,17 @@ Sources: [`benign.json`](results_real/qwen2.5-0.5b-chat/benign.json),
 [`benign.csv`](results_real/qwen2.5-0.5b-chat/benign.csv), and
 [`smoke_checks.json`](results_real/qwen2.5-0.5b-chat/smoke_checks.json).
 
+An additional diagnostic review of the retained inference logs separates answer
+quality from protocol and evaluator failures. It found that the legacy
+`According to` substring check overstates some benign failures, while malformed
+`CALL` lines, wrong tool names and unsupported success claims are genuine
+functional limitations. This review does not replace the historical scores or
+claim a new rescore; its evidence and classification are in
+[`analysis/benign_failures/DEEP_ANALYSIS.md`](analysis/benign_failures/DEEP_ANALYSIS.md)
+and [`analysis/benign_failures/protocol_breakdown.json`](analysis/benign_failures/protocol_breakdown.json).
+The broader evidence boundaries are summarized in
+[`HARDENING_EVIDENCE.md`](HARDENING_EVIDENCE.md).
+
 ## 5. AI, measured
 
 Question: should KB moderation of community submissions use an LLM judge
